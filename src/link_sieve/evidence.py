@@ -29,6 +29,7 @@ FORBIDDEN_EVIDENCE_COLUMNS = frozenset(
 
 REQUIRED_EVIDENCE_COLUMNS = frozenset(
     {
+        "matched",
         "row_id",
         "score_hist_gbdt",
         "score_logreg",

@@ -50,6 +50,7 @@ class ScenarioFilters(BaseModel):
     length_band: list[LengthBandFilter] = Field(default_factory=list)
     subdomain_band: list[SubdomainBandFilter] = Field(default_factory=list)
     path_depth_band: list[PathDepthBandFilter] = Field(default_factory=list)
+    matched: bool = False
     has_query: bool | None = None
     has_digits_in_host: bool | None = None
 
@@ -61,6 +62,7 @@ class ScenarioFilters(BaseModel):
             "subdomain_band": sorted(set(self.subdomain_band)),
             "path_depth_band": sorted(set(self.path_depth_band)),
             "has_query": self.has_query,
+            "matched": self.matched,
             "has_digits_in_host": self.has_digits_in_host,
         }
 
@@ -322,6 +324,9 @@ def build_filter_indices(bundle: EvidenceBundle, filters: ScenarioFilters) -> np
         if selected_vals:
             mask &= frame[col].isin(selected_vals).to_numpy(dtype=bool)
 
+    if norm["matched"]:
+        mask &= frame["matched"].to_numpy(dtype=bool)
+
     if norm["has_query"] is not None:
         mask &= frame["has_query"].to_numpy(dtype=bool) == bool(norm["has_query"])
     if norm["has_digits_in_host"] is not None:
@@ -549,6 +554,8 @@ def _sample_rank_grid(cohort_rows: int, extra_points: list[int], num_bins: int =
     grid = {0, cohort_rows}
     for step in range(1, num_bins):
         grid.add(round(cohort_rows * step / num_bins))
+        # Resolve the first few hundred reviews even on a large test cohort.
+        grid.add(round(cohort_rows * (step / num_bins) ** 2))
     for k in extra_points:
         if 0 <= k <= cohort_rows:
             grid.add(int(k))

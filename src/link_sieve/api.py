@@ -44,6 +44,7 @@ from link_sieve.engine import (
     iter_queue_csv,
 )
 from link_sieve.evidence import EvidenceBundle, EvidenceIntegrityError, load_evidence_bundle
+from link_sieve.planner import Plan, evaluate_plan
 
 
 class HealthResponse(BaseModel):
@@ -81,6 +82,7 @@ def _parse_query_scenario(
     daily_slots: int = Query(default=DEFAULT_DAILY_SLOTS, ge=1, le=MAX_DAILY_SLOTS),
     threshold: float = Query(default=DEFAULT_THRESHOLD, ge=0.0, le=1.0),
     ranker: RankerId = Query(default=DEFAULT_RANKER),
+    matched: bool = Query(default=False),
     scheme: list[str] = Query(default_factory=list),
     host_kind: list[str] = Query(default_factory=list),
     length_band: list[str] = Query(default_factory=list),
@@ -91,6 +93,7 @@ def _parse_query_scenario(
 ) -> ScenarioRequest:
     try:
         filters = ScenarioFilters(
+            matched=matched,
             scheme=scheme,  # type: ignore[arg-type]
             host_kind=host_kind,  # type: ignore[arg-type]
             length_band=length_band,  # type: ignore[arg-type]
@@ -207,6 +210,14 @@ def create_app(artifacts_dir: Path | None = None) -> FastAPI:
     @application.get("/api/models")
     def models(bundle: EvidenceBundle = Depends(get_bundle)) -> dict[str, Any]:
         return bundle.metrics
+
+    @application.get("/api/plan", response_model=Plan)
+    def plan(
+        target: int = Query(default=90, ge=1, le=100),
+        request: ScenarioRequest = Depends(_parse_query_scenario),
+        bundle: EvidenceBundle = Depends(get_bundle),
+    ) -> Plan:
+        return evaluate_plan(bundle, request, target)
 
     @application.post("/api/scenario", response_model=ScenarioSummaryResponse)
     def scenario_post(

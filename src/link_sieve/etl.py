@@ -695,6 +695,8 @@ def run_etl(
         "hist_gbdt": gbdt_model.predict_proba(X_test)[:, 1].astype(np.float64),
     }
 
+    # Match the published replay precision, including ties, in every evaluation.
+    test_scores = {name: np.round(values, 6) for name, values in test_scores.items()}
     # Threshold selection uses validation labels ONLY.
     val_thresholds = {
         m_id: _select_validation_threshold(y_val, val_scores[m_id]) for m_id in MODEL_IDS
@@ -755,7 +757,11 @@ def run_etl(
             )
         models_metrics[m_id] = entry
 
+    from link_sieve.stress import audit_template, matching_template
+
+    test_desc["matched"] = matching_template(test_desc)
     metrics_payload = {
+        "matched": audit_template(test_desc, y_test, test_scores),
         "evaluation_protocol": (
             "ROC-free evaluation using Average Precision (PR-AUC), Brier score, Log loss, "
             "Recall@capacity, and fixed-threshold classification counts. "

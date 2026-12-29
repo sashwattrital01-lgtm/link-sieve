@@ -112,6 +112,7 @@ NUMERIC_FEATURE_COLUMNS: tuple[str, ...] = (
 
 # Anonymous categorical/boolean descriptors retained on test evidence for scenario filtering.
 DESCRIPTOR_COLUMNS: tuple[str, ...] = (
+    "matched",
     "scheme",
     "host_kind",
     "length_band",

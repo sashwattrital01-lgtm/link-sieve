@@ -1,0 +1,4 @@
+* text=auto eol=lf
+artifacts/** -text
+*.png binary
+*.gz binary

@@ -1,5 +1,9 @@
 # LinkSieve · implementation brief
 
+## Lead acceptance and extension
+
+The lead verified the baseline, added inverse target planning and introduced a stricter cohort. The original handoff below records the first build. The extended release is `ev_4136eb3b8fe4`. Use `GET /api/plan?matched=true&target=75&ranker=logreg&threshold=0&daily_slots=100`. The response includes the scenario and each ranker's minimum daily capacity, tie sensitivity, and marginal yield. The optional matched filter applies across endpoints. The metrics response includes 400 paired domain resamples on the matched cohort. Two independent cold builds matched the derived evidence version. Ten independent queue replays and 19 automated tests passed at this checkpoint.
+
 **Decision.** A security operations lead has limited review capacity. Compare two ways to rank a fixed set of links, measure how many phishing cases reach review and inspect the trade-off in legitimate referrals. Historical research only. No site visits, inbox integration, active scans or automatic link blocking.
 
 ## Phase ownership

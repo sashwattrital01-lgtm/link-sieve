@@ -1,4 +1,31 @@
 {
+  "matched": {
+    "rows": 20265,
+    "domains": 19952,
+    "positives": 175,
+    "negatives": 20090,
+    "prevalence": 0.008635578583765112,
+    "replicates": 400,
+    "valid_draws": 400,
+    "seed": 218,
+    "estimates": {
+      "logreg": {
+        "value": 0.6710034868126836,
+        "low": 0.6013248783039813,
+        "high": 0.7454228809405905
+      },
+      "hist_gbdt": {
+        "value": 0.6666379012538359,
+        "low": 0.5955136147556028,
+        "high": 0.7427195852926319
+      }
+    },
+    "paired_delta": {
+      "value": -0.0043655855588476955,
+      "low": -0.019505560425119254,
+      "high": 0.008458226783004348
+    }
+  },
   "evaluation_protocol": "ROC-free evaluation using Average Precision (PR-AUC), Brier score, Log loss, Recall@capacity, and fixed-threshold classification counts. All test labels were held out of model fitting, threshold selection, and feature importance.",
   "primary_metric": "average_precision",
   "models": {
@@ -524,9 +551,9 @@
           "rows": 20497,
           "phishing_count": 407,
           "legitimate_count": 20090,
-          "average_precision": 0.870066,
+          "average_precision": 0.870062,
           "brier_score": 0.003474,
-          "log_loss": 0.021582,
+          "log_loss": 0.021581,
           "at_default_threshold_0_50": {
             "threshold": 0.5,
             "selected": 348,
@@ -878,7 +905,7 @@
             "bin_start": 0.1,
             "bin_end": 0.2,
             "count": 35,
-            "mean_predicted_score": 0.129859,
+            "mean_predicted_score": 0.129858,
             "observed_phishing_rate": 0.114286
           },
           {
@@ -899,21 +926,21 @@
             "bin_start": 0.4,
             "bin_end": 0.5,
             "count": 3,
-            "mean_predicted_score": 0.425653,
+            "mean_predicted_score": 0.425647,
             "observed_phishing_rate": 0.666667
           },
           {
             "bin_start": 0.5,
             "bin_end": 0.6,
             "count": 3,
-            "mean_predicted_score": 0.565705,
+            "mean_predicted_score": 0.565702,
             "observed_phishing_rate": 0.333333
           },
           {
             "bin_start": 0.6,
             "bin_end": 0.7,
             "count": 2,
-            "mean_predicted_score": 0.662182,
+            "mean_predicted_score": 0.66219,
             "observed_phishing_rate": 0.0
           },
           {
@@ -1056,21 +1083,21 @@
             "bin_start": 0.2,
             "bin_end": 0.3,
             "count": 10,
-            "mean_predicted_score": 0.254298,
+            "mean_predicted_score": 0.254294,
             "observed_phishing_rate": 0.2
           },
           {
             "bin_start": 0.3,
             "bin_end": 0.4,
             "count": 19,
-            "mean_predicted_score": 0.371689,
+            "mean_predicted_score": 0.371688,
             "observed_phishing_rate": 0.894737
           },
           {
             "bin_start": 0.4,
             "bin_end": 0.5,
             "count": 13,
-            "mean_predicted_score": 0.433397,
+            "mean_predicted_score": 0.433394,
             "observed_phishing_rate": 0.923077
           },
           {
@@ -1084,7 +1111,7 @@
             "bin_start": 0.6,
             "bin_end": 0.7,
             "count": 1,
-            "mean_predicted_score": 0.666141,
+            "mean_predicted_score": 0.66614,
             "observed_phishing_rate": 0.0
           },
           {
@@ -1228,21 +1255,21 @@
               "bin_start": 0.2,
               "bin_end": 0.3,
               "count": 10,
-              "mean_predicted_score": 0.254298,
+              "mean_predicted_score": 0.254294,
               "observed_phishing_rate": 0.2
             },
             {
               "bin_start": 0.3,
               "bin_end": 0.4,
               "count": 19,
-              "mean_predicted_score": 0.371689,
+              "mean_predicted_score": 0.371688,
               "observed_phishing_rate": 0.894737
             },
             {
               "bin_start": 0.4,
               "bin_end": 0.5,
               "count": 13,
-              "mean_predicted_score": 0.433397,
+              "mean_predicted_score": 0.433394,
               "observed_phishing_rate": 0.923077
             },
             {
@@ -1256,7 +1283,7 @@
               "bin_start": 0.6,
               "bin_end": 0.7,
               "count": 1,
-              "mean_predicted_score": 0.666141,
+              "mean_predicted_score": 0.66614,
               "observed_phishing_rate": 0.0
             },
             {
@@ -1286,7 +1313,7 @@
           "rows": 20497,
           "phishing_count": 407,
           "legitimate_count": 20090,
-          "average_precision": 0.874625,
+          "average_precision": 0.874623,
           "brier_score": 0.003854,
           "log_loss": 0.022222,
           "at_default_threshold_0_50": {
@@ -1399,21 +1426,21 @@
               "bin_start": 0.2,
               "bin_end": 0.3,
               "count": 10,
-              "mean_predicted_score": 0.254298,
+              "mean_predicted_score": 0.254294,
               "observed_phishing_rate": 0.2
             },
             {
               "bin_start": 0.3,
               "bin_end": 0.4,
               "count": 19,
-              "mean_predicted_score": 0.371689,
+              "mean_predicted_score": 0.371688,
               "observed_phishing_rate": 0.894737
             },
             {
               "bin_start": 0.4,
               "bin_end": 0.5,
               "count": 13,
-              "mean_predicted_score": 0.433397,
+              "mean_predicted_score": 0.433394,
               "observed_phishing_rate": 0.923077
             },
             {
@@ -1427,7 +1454,7 @@
               "bin_start": 0.6,
               "bin_end": 0.7,
               "count": 1,
-              "mean_predicted_score": 0.666141,
+              "mean_predicted_score": 0.66614,
               "observed_phishing_rate": 0.0
             },
             {
@@ -1448,7 +1475,7 @@
               "bin_start": 0.9,
               "bin_end": 1.0,
               "count": 309,
-              "mean_predicted_score": 0.994109,
+              "mean_predicted_score": 0.99411,
               "observed_phishing_rate": 1.0
             }
           ]
@@ -1463,98 +1490,98 @@
       "feature_coefficients": [
         {
           "feature": "slash_count",
-          "standardized_coefficient": 7.924537,
-          "abs_coefficient": 7.924537,
+          "standardized_coefficient": 7.924567,
+          "abs_coefficient": 7.924567,
           "direction": "higher_phishing_risk"
         },
         {
           "feature": "has_www_prefix",
-          "standardized_coefficient": -5.808986,
-          "abs_coefficient": 5.808986,
-          "direction": "lower_phishing_risk"
-        },
-        {
-          "feature": "scheme_is_https",
-          "standardized_coefficient": -3.118171,
-          "abs_coefficient": 3.118171,
+          "standardized_coefficient": -5.808971,
+          "abs_coefficient": 5.808971,
           "direction": "lower_phishing_risk"
         },
         {
           "feature": "scheme_is_http",
-          "standardized_coefficient": 3.118171,
-          "abs_coefficient": 3.118171,
+          "standardized_coefficient": 3.118179,
+          "abs_coefficient": 3.118179,
           "direction": "higher_phishing_risk"
         },
         {
+          "feature": "scheme_is_https",
+          "standardized_coefficient": -3.118178,
+          "abs_coefficient": 3.118178,
+          "direction": "lower_phishing_risk"
+        },
+        {
           "feature": "path_depth",
-          "standardized_coefficient": 2.195242,
-          "abs_coefficient": 2.195242,
+          "standardized_coefficient": 2.195238,
+          "abs_coefficient": 2.195238,
           "direction": "higher_phishing_risk"
         },
         {
           "feature": "special_char_count",
-          "standardized_coefficient": 1.395676,
-          "abs_coefficient": 1.395676,
+          "standardized_coefficient": 1.395678,
+          "abs_coefficient": 1.395678,
           "direction": "higher_phishing_risk"
         },
         {
           "feature": "subdomain_count",
-          "standardized_coefficient": 1.318071,
-          "abs_coefficient": 1.318071,
+          "standardized_coefficient": 1.318088,
+          "abs_coefficient": 1.318088,
           "direction": "higher_phishing_risk"
         },
         {
           "feature": "subdomain_length",
-          "standardized_coefficient": 1.186288,
-          "abs_coefficient": 1.186288,
+          "standardized_coefficient": 1.186311,
+          "abs_coefficient": 1.186311,
           "direction": "higher_phishing_risk"
         },
         {
           "feature": "host_dot_count",
-          "standardized_coefficient": -1.019635,
-          "abs_coefficient": 1.019635,
+          "standardized_coefficient": -1.019662,
+          "abs_coefficient": 1.019662,
           "direction": "lower_phishing_risk"
         },
         {
           "feature": "host_length",
-          "standardized_coefficient": 1.003427,
-          "abs_coefficient": 1.003427,
+          "standardized_coefficient": 1.003432,
+          "abs_coefficient": 1.003432,
           "direction": "higher_phishing_risk"
         },
         {
           "feature": "host_digit_ratio",
-          "standardized_coefficient": 0.838362,
-          "abs_coefficient": 0.838362,
+          "standardized_coefficient": 0.838365,
+          "abs_coefficient": 0.838365,
           "direction": "higher_phishing_risk"
         },
         {
           "feature": "special_ratio",
-          "standardized_coefficient": 0.733061,
-          "abs_coefficient": 0.733061,
+          "standardized_coefficient": 0.733003,
+          "abs_coefficient": 0.733003,
           "direction": "higher_phishing_risk"
         },
         {
           "feature": "digit_ratio",
-          "standardized_coefficient": 0.624274,
-          "abs_coefficient": 0.624274,
+          "standardized_coefficient": 0.62426,
+          "abs_coefficient": 0.62426,
           "direction": "higher_phishing_risk"
         },
         {
           "feature": "is_long_url",
-          "standardized_coefficient": -0.62422,
-          "abs_coefficient": 0.62422,
+          "standardized_coefficient": -0.624215,
+          "abs_coefficient": 0.624215,
           "direction": "lower_phishing_risk"
         },
         {
           "feature": "letter_count",
-          "standardized_coefficient": 0.604048,
-          "abs_coefficient": 0.604048,
+          "standardized_coefficient": 0.604054,
+          "abs_coefficient": 0.604054,
           "direction": "higher_phishing_risk"
         },
         {
           "feature": "host_entropy",
-          "standardized_coefficient": 0.601591,
-          "abs_coefficient": 0.601591,
+          "standardized_coefficient": 0.60159,
+          "abs_coefficient": 0.60159,
           "direction": "higher_phishing_risk"
         },
         {
@@ -1565,44 +1592,44 @@
         },
         {
           "feature": "has_suspicious_extension",
-          "standardized_coefficient": 0.532003,
-          "abs_coefficient": 0.532003,
+          "standardized_coefficient": 0.531999,
+          "abs_coefficient": 0.531999,
           "direction": "higher_phishing_risk"
         },
         {
           "feature": "question_count",
-          "standardized_coefficient": 0.514926,
-          "abs_coefficient": 0.514926,
+          "standardized_coefficient": 0.514929,
+          "abs_coefficient": 0.514929,
           "direction": "higher_phishing_risk"
         },
         {
           "feature": "url_length",
-          "standardized_coefficient": 0.483378,
-          "abs_coefficient": 0.483378,
+          "standardized_coefficient": 0.483381,
+          "abs_coefficient": 0.483381,
           "direction": "higher_phishing_risk"
         },
         {
           "feature": "url_entropy",
-          "standardized_coefficient": -0.360257,
-          "abs_coefficient": 0.360257,
+          "standardized_coefficient": -0.360292,
+          "abs_coefficient": 0.360292,
           "direction": "lower_phishing_risk"
         },
         {
           "feature": "digit_count",
-          "standardized_coefficient": -0.31924,
-          "abs_coefficient": 0.31924,
+          "standardized_coefficient": -0.319246,
+          "abs_coefficient": 0.319246,
           "direction": "lower_phishing_risk"
         },
         {
           "feature": "host_is_ip",
-          "standardized_coefficient": -0.301341,
-          "abs_coefficient": 0.301341,
+          "standardized_coefficient": -0.30134,
+          "abs_coefficient": 0.30134,
           "direction": "lower_phishing_risk"
         },
         {
           "feature": "dot_count",
-          "standardized_coefficient": -0.276301,
-          "abs_coefficient": 0.276301,
+          "standardized_coefficient": -0.276317,
+          "abs_coefficient": 0.276317,
           "direction": "lower_phishing_risk"
         },
         {
@@ -1613,32 +1640,32 @@
         },
         {
           "feature": "colon_count",
-          "standardized_coefficient": -0.26098,
-          "abs_coefficient": 0.26098,
+          "standardized_coefficient": -0.260979,
+          "abs_coefficient": 0.260979,
           "direction": "lower_phishing_risk"
         },
         {
           "feature": "max_token_length",
-          "standardized_coefficient": -0.256261,
-          "abs_coefficient": 0.256261,
+          "standardized_coefficient": -0.256275,
+          "abs_coefficient": 0.256275,
           "direction": "lower_phishing_risk"
         },
         {
           "feature": "has_ip_in_path_or_query",
-          "standardized_coefficient": -0.249561,
-          "abs_coefficient": 0.249561,
+          "standardized_coefficient": -0.24956,
+          "abs_coefficient": 0.24956,
           "direction": "lower_phishing_risk"
         },
         {
           "feature": "tld_length",
-          "standardized_coefficient": 0.243774,
-          "abs_coefficient": 0.243774,
+          "standardized_coefficient": 0.243788,
+          "abs_coefficient": 0.243788,
           "direction": "higher_phishing_risk"
         },
         {
           "feature": "ampersand_count",
-          "standardized_coefficient": -0.222079,
-          "abs_coefficient": 0.222079,
+          "standardized_coefficient": -0.22208,
+          "abs_coefficient": 0.22208,
           "direction": "lower_phishing_risk"
         },
         {
@@ -1655,8 +1682,8 @@
         },
         {
           "feature": "underscore_count",
-          "standardized_coefficient": 0.147618,
-          "abs_coefficient": 0.147618,
+          "standardized_coefficient": 0.14762,
+          "abs_coefficient": 0.14762,
           "direction": "higher_phishing_risk"
         },
         {
@@ -1667,20 +1694,20 @@
         },
         {
           "feature": "query_length",
-          "standardized_coefficient": -0.111414,
-          "abs_coefficient": 0.111414,
+          "standardized_coefficient": -0.111411,
+          "abs_coefficient": 0.111411,
           "direction": "lower_phishing_risk"
         },
         {
           "feature": "host_hyphen_count",
-          "standardized_coefficient": -0.098539,
-          "abs_coefficient": 0.098539,
+          "standardized_coefficient": -0.098538,
+          "abs_coefficient": 0.098538,
           "direction": "lower_phishing_risk"
         },
         {
           "feature": "domain_label_length",
-          "standardized_coefficient": 0.074942,
-          "abs_coefficient": 0.074942,
+          "standardized_coefficient": 0.074906,
+          "abs_coefficient": 0.074906,
           "direction": "higher_phishing_risk"
         },
         {
@@ -1691,14 +1718,14 @@
         },
         {
           "feature": "label_has_digits",
-          "standardized_coefficient": 0.061181,
-          "abs_coefficient": 0.061181,
+          "standardized_coefficient": 0.061186,
+          "abs_coefficient": 0.061186,
           "direction": "higher_phishing_risk"
         },
         {
           "feature": "query_param_count",
-          "standardized_coefficient": 0.035274,
-          "abs_coefficient": 0.035274,
+          "standardized_coefficient": 0.035275,
+          "abs_coefficient": 0.035275,
           "direction": "higher_phishing_risk"
         },
         {
