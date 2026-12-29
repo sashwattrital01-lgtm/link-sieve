@@ -1,0 +1,58 @@
+name: Verify LinkSieve
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: '0.13.7'
+          python-version: '3.11'
+      - run: |
+          uv sync --frozen --dev
+          uv run --no-sync link-sieve verify
+          uv run --no-sync ruff check src tests
+          uv run --no-sync pytest -q
+      - working-directory: web
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+          npx playwright install --with-deps chromium
+      - name: Test desktop and mobile browsers on the production build
+        run: |
+          uv run --no-sync uvicorn link_sieve.api:app --port 8000 &
+          trap 'kill $!' EXIT
+          curl -fsS --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:8000/health
+          npm --prefix web test -- --reporter=line
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t linksieve .
+      - name: Verify the non-root image and actual reports
+        run: |
+          docker run --rm --name linksieve -d -p 127.0.0.1:8000:8000 linksieve
+          trap 'docker logs linksieve; docker stop linksieve' EXIT
+          base=http://127.0.0.1:8000
+          curl -fsS --retry 20 --retry-delay 1 --retry-connrefused "$base/health" | jq -e '.integrity_ok'
+          curl -fsS "$base/" | grep -q LinkSieve
+          q='matched=true&ranker=logreg&daily_slots=100&threshold=0&target=75'
+          curl -fsS "$base/api/plan?$q" | jq -e '.scenario.models.logreg.tp == 127'
+          curl -fsS "$base/api/report.pdf?$q" -o /tmp/plan.pdf
+          grep -aq '^%PDF' /tmp/plan.pdf
+          curl -fsS "$base/api/scenario/export.csv?$q" -o /tmp/plan.csv
+          test "$(wc -l < /tmp/plan.csv)" -eq 20266
