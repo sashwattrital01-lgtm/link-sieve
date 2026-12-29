@@ -1,0 +1,53 @@
+{
+  "method": "Deterministic stratified group-hash split (70/15/15) grouped by offline PSL registrable domain",
+  "fold_allocation": {
+    "train": "~70% of groups per stratum",
+    "val": "~15% of groups per stratum",
+    "test": "~15% of groups per stratum"
+  },
+  "random_seed": 42,
+  "grouping_key": "SHA-256 opaque hash of normalized registrable domain (or IP literal)",
+  "psl_snapshot": {
+    "library": "tldextract",
+    "version": "5.4.0",
+    "mode": "offline_bundled_snapshot_no_network",
+    "snapshot_file": ".tld_set_snapshot",
+    "snapshot_sha256": "b69315c085d53972724b8f2df111ffc329b0c84fe0a47d62c8c91655cc774a38"
+  },
+  "total_rows": 235370,
+  "total_unique_groups": 175509,
+  "max_rows_per_group": 5718,
+  "groups_with_multiple_urls": 5964,
+  "splits": {
+    "train": {
+      "rows": 169321,
+      "share_of_rows": 0.719382,
+      "unique_registrable_groups": 122855,
+      "phishing_count": 74914,
+      "legitimate_count": 94407,
+      "phishing_prevalence": 0.442438
+    },
+    "val": {
+      "rows": 34251,
+      "share_of_rows": 0.14552,
+      "unique_registrable_groups": 26327,
+      "phishing_count": 13898,
+      "legitimate_count": 20353,
+      "phishing_prevalence": 0.405769
+    },
+    "test": {
+      "rows": 31798,
+      "share_of_rows": 0.135098,
+      "unique_registrable_groups": 26327,
+      "phishing_count": 11708,
+      "legitimate_count": 20090,
+      "phishing_prevalence": 0.368199
+    }
+  },
+  "pairwise_group_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "zero_overlap_verified": true
+}

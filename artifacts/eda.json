@@ -1,0 +1,511 @@
+{
+  "row_quality": {
+    "raw_rows": 235795,
+    "raw_columns": 56,
+    "missing_url_values": 0,
+    "missing_label_values": 0,
+    "empty_url_strings": 0,
+    "raw_exact_duplicate_url_rows": 425,
+    "unique_raw_urls": 235370,
+    "conflicting_label_urls": 0,
+    "dropped_conflict_rows": 0,
+    "dropped_duplicate_url_rows": 425,
+    "modeled_rows": 235370
+  },
+  "class_balance": {
+    "raw_source_labels": {
+      "label_0_phishing": 100945,
+      "label_1_legitimate": 134850
+    },
+    "modeled_dedup_labels": {
+      "phishing": 100520,
+      "legitimate": 134850,
+      "phishing_prevalence": 0.427072
+    }
+  },
+  "feature_exclusions": {
+    "excluded_source_columns": [
+      "FILENAME",
+      "URLLength",
+      "Domain",
+      "DomainLength",
+      "IsDomainIP",
+      "TLD",
+      "URLSimilarityIndex",
+      "CharContinuationRate",
+      "TLDLegitimateProb",
+      "URLCharProb",
+      "TLDLength",
+      "NoOfSubDomain",
+      "HasObfuscation",
+      "NoOfObfuscatedChar",
+      "ObfuscationRatio",
+      "NoOfLettersInURL",
+      "LetterRatioInURL",
+      "NoOfDegitsInURL",
+      "DegitRatioInURL",
+      "NoOfEqualsInURL",
+      "NoOfQMarkInURL",
+      "NoOfAmpersandInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "SpacialCharRatioInURL",
+      "IsHTTPS",
+      "LineOfCode",
+      "LargestLineLength",
+      "HasTitle",
+      "Title",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "NoOfURLRedirect",
+      "NoOfSelfRedirect",
+      "HasDescription",
+      "NoOfPopup",
+      "NoOfiFrame",
+      "HasExternalFormSubmit",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "HasPasswordField",
+      "Bank",
+      "Pay",
+      "Crypto",
+      "HasCopyrightInfo",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef"
+    ],
+    "note": "All non-URL columns from PhiUSIIL (including FILENAME, Domain, TLD, URLSimilarityIndex, CharContinuationRate, TLDLegitimateProb, URLCharProb, HTML/JS/title/DOM counts, and all precomputed UCI structural columns) are excluded from model features.",
+    "extracted_structural_feature_count": 49
+  },
+  "collection_bias_audit": {
+    "summary": "In the deduplicated cohort, 0 of 134850 legitimate URLs use http:// and 0 of 134850 legitimate URLs omit the www. prefix. (137295 rows are https:// with www. prefix.) URL scheme and www prefix strongly separate the two collection sources and must be surfaced as a benchmark limitation rather than assumed to generalize.",
+    "by_scheme": [
+      {
+        "value": "https",
+        "total": 183735,
+        "share_of_cohort": 0.780622,
+        "phishing_count": 48885,
+        "legitimate_count": 134850,
+        "phishing_rate": 0.266063
+      },
+      {
+        "value": "http",
+        "total": 51635,
+        "share_of_cohort": 0.219378,
+        "phishing_count": 51635,
+        "legitimate_count": 0,
+        "phishing_rate": 1.0
+      }
+    ],
+    "by_scheme_and_www": [
+      {
+        "value": "https__www=1",
+        "total": 137295,
+        "share_of_cohort": 0.583316,
+        "phishing_count": 2445,
+        "legitimate_count": 134850,
+        "phishing_rate": 0.017808
+      },
+      {
+        "value": "https__www=0",
+        "total": 46440,
+        "share_of_cohort": 0.197306,
+        "phishing_count": 46440,
+        "legitimate_count": 0,
+        "phishing_rate": 1.0
+      },
+      {
+        "value": "http__www=1",
+        "total": 39273,
+        "share_of_cohort": 0.166856,
+        "phishing_count": 39273,
+        "legitimate_count": 0,
+        "phishing_rate": 1.0
+      },
+      {
+        "value": "http__www=0",
+        "total": 12362,
+        "share_of_cohort": 0.052522,
+        "phishing_count": 12362,
+        "legitimate_count": 0,
+        "phishing_rate": 1.0
+      }
+    ],
+    "by_host_kind": [
+      {
+        "value": "domain",
+        "total": 234764,
+        "share_of_cohort": 0.997425,
+        "phishing_count": 99914,
+        "legitimate_count": 134850,
+        "phishing_rate": 0.425593
+      },
+      {
+        "value": "ip",
+        "total": 606,
+        "share_of_cohort": 0.002575,
+        "phishing_count": 606,
+        "legitimate_count": 0,
+        "phishing_rate": 1.0
+      }
+    ],
+    "by_length_band": [
+      {
+        "value": "short",
+        "total": 131963,
+        "share_of_cohort": 0.560662,
+        "phishing_count": 37389,
+        "legitimate_count": 94574,
+        "phishing_rate": 0.283329
+      },
+      {
+        "value": "medium",
+        "total": 87134,
+        "share_of_cohort": 0.3702,
+        "phishing_count": 46858,
+        "legitimate_count": 40276,
+        "phishing_rate": 0.537769
+      },
+      {
+        "value": "long",
+        "total": 11283,
+        "share_of_cohort": 0.047937,
+        "phishing_count": 11283,
+        "legitimate_count": 0,
+        "phishing_rate": 1.0
+      },
+      {
+        "value": "very_long",
+        "total": 4990,
+        "share_of_cohort": 0.021201,
+        "phishing_count": 4990,
+        "legitimate_count": 0,
+        "phishing_rate": 1.0
+      }
+    ],
+    "by_subdomain_band": [
+      {
+        "value": "single",
+        "total": 195209,
+        "share_of_cohort": 0.829371,
+        "phishing_count": 64271,
+        "legitimate_count": 130938,
+        "phishing_rate": 0.329242
+      },
+      {
+        "value": "multi",
+        "total": 24568,
+        "share_of_cohort": 0.10438,
+        "phishing_count": 20684,
+        "legitimate_count": 3884,
+        "phishing_rate": 0.841908
+      },
+      {
+        "value": "none",
+        "total": 15593,
+        "share_of_cohort": 0.066249,
+        "phishing_count": 15565,
+        "legitimate_count": 28,
+        "phishing_rate": 0.998204
+      }
+    ],
+    "by_path_depth_band": [
+      {
+        "value": "root",
+        "total": 208091,
+        "share_of_cohort": 0.884102,
+        "phishing_count": 73241,
+        "legitimate_count": 134850,
+        "phishing_rate": 0.351966
+      },
+      {
+        "value": "shallow",
+        "total": 19550,
+        "share_of_cohort": 0.083061,
+        "phishing_count": 19550,
+        "legitimate_count": 0,
+        "phishing_rate": 1.0
+      },
+      {
+        "value": "deep",
+        "total": 7729,
+        "share_of_cohort": 0.032838,
+        "phishing_count": 7729,
+        "legitimate_count": 0,
+        "phishing_rate": 1.0
+      }
+    ]
+  },
+  "feature_distributions_by_class": {
+    "url_length": {
+      "phishing": {
+        "min": 14.0,
+        "p10": 22.0,
+        "p25": 26.0,
+        "p50": 34.0,
+        "p75": 48.0,
+        "p90": 80.0,
+        "p95": 99.0,
+        "p99": 231.0,
+        "max": 6097.0,
+        "mean": 46.2214
+      },
+      "legitimate": {
+        "min": 16.0,
+        "p10": 21.0,
+        "p25": 24.0,
+        "p50": 27.0,
+        "p75": 30.0,
+        "p90": 34.0,
+        "p95": 36.0,
+        "p99": 40.0,
+        "max": 58.0,
+        "mean": 27.2286
+      }
+    },
+    "host_length": {
+      "phishing": {
+        "min": 4.0,
+        "p10": 13.0,
+        "p25": 16.0,
+        "p50": 22.0,
+        "p75": 29.0,
+        "p90": 39.0,
+        "p95": 47.0,
+        "p99": 74.0,
+        "max": 110.0,
+        "mean": 24.4406
+      },
+      "legitimate": {
+        "min": 8.0,
+        "p10": 13.0,
+        "p25": 16.0,
+        "p50": 19.0,
+        "p75": 22.0,
+        "p90": 26.0,
+        "p95": 28.0,
+        "p99": 32.0,
+        "max": 50.0,
+        "mean": 19.2286
+      }
+    },
+    "subdomain_count": {
+      "phishing": {
+        "min": 0.0,
+        "p10": 0.0,
+        "p25": 1.0,
+        "p50": 1.0,
+        "p75": 1.0,
+        "p90": 2.0,
+        "p95": 2.0,
+        "p99": 4.0,
+        "max": 10.0,
+        "mean": 1.1229
+      },
+      "legitimate": {
+        "min": 0.0,
+        "p10": 1.0,
+        "p25": 1.0,
+        "p50": 1.0,
+        "p75": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 2.0,
+        "max": 4.0,
+        "mean": 1.0303
+      }
+    },
+    "path_depth": {
+      "phishing": {
+        "min": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 1.0,
+        "p90": 2.0,
+        "p95": 3.0,
+        "p99": 6.0,
+        "max": 33.0,
+        "mean": 0.587
+      },
+      "legitimate": {
+        "min": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      }
+    },
+    "query_length": {
+      "phishing": {
+        "min": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 11.0,
+        "p99": 156.0,
+        "max": 3391.0,
+        "mean": 5.1892
+      },
+      "legitimate": {
+        "min": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      }
+    },
+    "digit_ratio": {
+      "phishing": {
+        "min": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.1017,
+        "p90": 0.1923,
+        "p95": 0.2609,
+        "p99": 0.4103,
+        "max": 0.6842,
+        "mean": 0.0635
+      },
+      "legitimate": {
+        "min": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0833,
+        "max": 0.3333,
+        "mean": 0.002
+      }
+    },
+    "special_ratio": {
+      "phishing": {
+        "min": 0.0059,
+        "p10": 0.1268,
+        "p25": 0.1622,
+        "p50": 0.1923,
+        "p75": 0.22,
+        "p90": 0.25,
+        "p95": 0.2632,
+        "p99": 0.2941,
+        "max": 0.64,
+        "mean": 0.1892
+      },
+      "legitimate": {
+        "min": 0.0862,
+        "p10": 0.1515,
+        "p25": 0.1724,
+        "p50": 0.1923,
+        "p75": 0.2222,
+        "p90": 0.25,
+        "p95": 0.2632,
+        "p99": 0.2778,
+        "max": 0.3704,
+        "mean": 0.198
+      }
+    },
+    "host_entropy": {
+      "phishing": {
+        "min": 0.7219,
+        "p10": 3.0244,
+        "p25": 3.3232,
+        "p50": 3.625,
+        "p75": 3.914,
+        "p90": 4.1435,
+        "p95": 4.2709,
+        "p99": 4.6634,
+        "max": 4.9753,
+        "mean": 3.5993
+      },
+      "legitimate": {
+        "min": 1.761,
+        "p10": 2.9502,
+        "p25": 3.182,
+        "p50": 3.4226,
+        "p75": 3.5945,
+        "p90": 3.7544,
+        "p95": 3.8333,
+        "p99": 3.9582,
+        "max": 4.3083,
+        "mean": 3.3756
+      }
+    },
+    "url_entropy": {
+      "phishing": {
+        "min": 2.309,
+        "p10": 3.6635,
+        "p25": 3.8442,
+        "p50": 4.058,
+        "p75": 4.3209,
+        "p90": 4.6794,
+        "p95": 4.8267,
+        "p99": 5.0924,
+        "max": 5.3353,
+        "mean": 4.1051
+      },
+      "legitimate": {
+        "min": 2.9477,
+        "p10": 3.5842,
+        "p25": 3.7294,
+        "p50": 3.8664,
+        "p75": 3.9899,
+        "p90": 4.0931,
+        "p95": 4.1423,
+        "p99": 4.2426,
+        "max": 4.4817,
+        "mean": 3.8526
+      }
+    },
+    "tld_length": {
+      "phishing": {
+        "min": 0.0,
+        "p10": 2.0,
+        "p25": 2.0,
+        "p50": 3.0,
+        "p75": 3.0,
+        "p90": 4.0,
+        "p95": 5.0,
+        "p99": 6.0,
+        "max": 16.0,
+        "mean": 2.9327
+      },
+      "legitimate": {
+        "min": 2.0,
+        "p10": 2.0,
+        "p25": 3.0,
+        "p50": 3.0,
+        "p75": 3.0,
+        "p90": 5.0,
+        "p95": 6.0,
+        "p99": 6.0,
+        "max": 26.0,
+        "mean": 3.1998
+      }
+    }
+  },
+  "temporal_coverage": {
+    "has_observation_timestamps": false,
+    "note": "UCI 967 contains no event dates; staffing calendar sets static review capacity."
+  }
+}
