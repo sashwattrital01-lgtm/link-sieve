@@ -48,7 +48,9 @@ jobs:
           docker run --rm --name linksieve -d -p 127.0.0.1:8000:8000 linksieve
           trap 'docker logs linksieve; docker stop linksieve' EXIT
           base=http://127.0.0.1:8000
-          curl -fsS --retry 20 --retry-delay 1 --retry-connrefused "$base/health" | jq -e '.integrity_ok'
+          # Docker may reset the connection while the application loads its evidence.
+          curl -fsS --retry 30 --retry-delay 2 --retry-all-errors --max-time 5 "$base/health" -o /tmp/health.json
+          jq -e '.integrity_ok' /tmp/health.json
           curl -fsS "$base/" | grep -q LinkSieve
           q='matched=true&ranker=logreg&daily_slots=100&threshold=0&target=75'
           curl -fsS "$base/api/plan?$q" | jq -e '.scenario.models.logreg.tp == 127'
