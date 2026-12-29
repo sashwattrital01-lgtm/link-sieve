@@ -463,7 +463,7 @@ def _summarize_model(
 
     if recall.defined and sel_rate.defined and sel_rate.value and sel_rate.value > 0:
         lift = RateMetric(
-            value=round(recall.value / sel_rate.value, 6),  # type: ignore[operator]
+            value=round((tp * cohort_rows) / (total_phish * selected_count), 6),
             numerator=tp * cohort_rows,
             denominator=total_phish * selected_count,
             defined=True,
@@ -724,6 +724,7 @@ def evaluate_queue(
     request: ScenarioRequest,
     *,
     decision_filter: DecisionFilter = "all",
+    outcome: OutcomeKind | None = None,
     offset: int = 0,
     limit: int = DEFAULT_QUEUE_LIMIT,
 ) -> QueueResponse:
@@ -749,13 +750,17 @@ def evaluate_queue(
     else:
         match_start, match_end = eligible_end, n
 
-    total_matching = max(0, match_end - match_start)
-    slice_start = min(match_start + bounded_offset, match_end)
-    slice_end = min(slice_start + bounded_limit, match_end)
+    positions = np.arange(match_start, match_end)
+    if outcome:
+        selected = positions < selected_end
+        positive = ranked_truth[positions] == 1
+        positions = positions[(selected == (outcome in {"tp", "fp"})) &
+                              (positive == (outcome in {"tp", "fn"}))]
+    total_matching = len(positions)
 
     frame = bundle.frame
     rows: list[QueueRow] = []
-    for pos in range(slice_start, slice_end):
+    for pos in positions[bounded_offset:bounded_offset + bounded_limit].tolist():
         b_idx = int(ranked_idx[pos])
         r_data = frame.iloc[b_idx]
         is_phish = int(ranked_truth[pos])

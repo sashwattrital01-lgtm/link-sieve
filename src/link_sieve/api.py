@@ -7,12 +7,14 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ValidationError
 
 from link_sieve import __version__
+from link_sieve.brief import render_brief
 from link_sieve.config import (
     DEFAULT_ARTIFACTS_DIR,
     DEFAULT_DAILY_SLOTS,
@@ -31,6 +33,7 @@ from link_sieve.config import (
 from link_sieve.engine import (
     CaptureCurveResponse,
     DecisionFilter,
+    OutcomeKind,
     QueueResponse,
     RankerId,
     ScenarioFilters,
@@ -252,6 +255,7 @@ def create_app(artifacts_dir: Path | None = None) -> FastAPI:
     @application.get("/api/scenario/queue", response_model=QueueResponse)
     def scenario_queue(
         decision_filter: DecisionFilter = Query(default="all"),
+        outcome: OutcomeKind | None = Query(default=None),
         offset: int = Query(default=0, ge=0),
         limit: int = Query(default=DEFAULT_QUEUE_LIMIT, ge=1, le=MAX_QUEUE_LIMIT),
         request: ScenarioRequest = Depends(_parse_query_scenario),
@@ -261,9 +265,21 @@ def create_app(artifacts_dir: Path | None = None) -> FastAPI:
             bundle,
             request,
             decision_filter=decision_filter,
+            outcome=outcome,
             offset=offset,
             limit=limit,
         )
+
+    @application.get("/api/report.pdf", response_class=Response)
+    def brief(
+        target: int = Query(default=90, ge=1, le=100),
+        request: ScenarioRequest = Depends(_parse_query_scenario),
+        bundle: EvidenceBundle = Depends(get_bundle),
+    ) -> Response:
+        plan = evaluate_plan(bundle, request, target)
+        return Response(render_brief(bundle, request, plan), media_type="application/pdf",
+                        headers={"X-Run-Id": plan.scenario.run.run_id,
+                                 "Content-Disposition": f'attachment; filename="{plan.plan_id}.pdf"'})
 
     @application.get("/api/scenario/export.csv")
     def scenario_export_csv(
@@ -283,6 +299,10 @@ def create_app(artifacts_dir: Path | None = None) -> FastAPI:
                 "X-Total-Rows": str(run_info.cohort_rows),
             },
         )
+
+    dist = Path(__file__).resolve().parents[2] / "web" / "dist"
+    if (dist / "index.html").is_file():
+        application.mount("/", StaticFiles(directory=dist, html=True), name="web")
 
     return application
 
